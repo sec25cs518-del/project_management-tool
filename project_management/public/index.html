@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProjectFlow - Project Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Login and Registration -->
+    <section id="authSection" class="auth-container">
+        <div class="auth-card">
+            <h1>✦ ProjectFlow</h1>
+            <p>Plan smarter. Work better. Achieve together.</p>
+
+            <div class="auth-tabs">
+                <button id="loginTab" class="active">Login</button>
+                <button id="registerTab">Register</button>
+            </div>
+
+            <form id="authForm">
+                <input id="name" type="text"
+                    placeholder="Your Name" hidden>
+
+                <input id="email" type="email"
+                    placeholder="Email Address" required>
+
+                <input id="password" type="password"
+                    placeholder="Password (minimum 6 characters)"
+                    minlength="6" required>
+
+                <button type="submit" id="authButton">
+                    Login
+                </button>
+            </form>
+            <p id="authMessage"></p>
+        </div>
+    </section>
+
+    <!-- Main Dashboard -->
+    <section id="dashboard" hidden>
+
+        <header class="header">
+            <h2>✦ ProjectFlow</h2>
+
+            <div class="profile">
+                <span id="welcomeUser"></span>
+                <button id="logoutButton">Logout</button>
+            </div>
+        </header>
+
+        <main class="container">
+
+            <section class="welcome">
+                <div>
+                    <h1>Welcome to your workspace!</h1>
+                    <p>Organize your projects and achieve your goals.</p>
+                </div>
+                <div class="welcome-icon">🚀</div>
+            </section>
+
+            <!-- Project Creation -->
+            <section class="project-section">
+                <div class="section-title">
+                    <h2>My Projects</h2>
+                    <button id="createProjectButton">
+                        + Create Project
+                    </button>
+                </div>
+
+                <form id="projectForm" hidden>
+                    <input id="projectName"
+                        placeholder="Project Name" required>
+
+                    <textarea id="projectDescription"
+                        placeholder="Project Description"></textarea>
+
+                    <button type="submit">Save Project</button>
+                </form>
+
+                <div id="projectsList" class="projects-grid"></div>
+            </section>
+
+            <!-- Project Workspace -->
+            <section id="workspace" hidden>
+
+                <button id="backButton" class="back-button">
+                    ← Back to Projects
+                </button>
+
+                <div class="workspace-header">
+                    <div>
+                        <h2 id="currentProjectName"></h2>
+                        <p id="currentProjectDescription"></p>
+                    </div>
+
+                    <button id="addTaskButton">
+                        + Add Task
+                    </button>
+                </div>
+
+                <!-- Progress -->
+                <div class="stats">
+                    <div class="stat-card">
+                        <h2 id="totalTasks">0</h2>
+                        <p>Total Tasks</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h2 id="activeTasks">0</h2>
+                        <p>In Progress</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h2 id="completedTasks">0</h2>
+                        <p>Completed</p>
+                    </div>
+                </div>
+
+                <!-- Search and Filter -->
+                <div class="toolbar">
+                    <input id="searchTasks"
+                        placeholder="Search tasks...">
+
+                    <select id="filterPriority">
+                        <option value="All">All Priorities</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+
+                <!-- Add Task Form -->
+                <form id="taskForm" hidden>
+                    <input id="taskTitle"
+                        placeholder="Task Title" required>
+
+                    <textarea id="taskDescription"
+                        placeholder="Task Description"></textarea>
+
+                    <select id="taskPriority">
+                        <option>Medium</option>
+                        <option>High</option>
+                        <option>Low</option>
+                    </select>
+
+                    <label>Due Date</label>
+                    <input id="taskDueDate" type="date">
+
+                    <select id="taskAssignee">
+                        <option value="">Unassigned</option>
+                    </select>
+
+                    <button type="submit">Save Task</button>
+                </form>
+
+                <!-- Task Board -->
+                <div class="task-board">
+
+                    <div class="task-column">
+                        <h3>📌 To Do</h3>
+                        <div id="todoTasks"></div>
+                    </div>
+
+                    <div class="task-column">
+                        <h3>⚡ In Progress</h3>
+                        <div id="progressTasks"></div>
+                    </div>
+
+                    <div class="task-column">
+                        <h3>✅ Done</h3>
+                        <div id="doneTasks"></div>
+                    </div>
+
+                </div>
+
+                <!-- Team Management -->
+                <div class="bottom-section">
+
+                    <div class="panel">
+                        <h3>👥 Team Members</h3>
+
+                        <form id="inviteForm">
+                            <input id="memberEmail"
+                                type="email"
+                                placeholder="Member email"
+                                required>
+                            <button type="submit">Invite</button>
+                        </form>
+
+                        <div id="membersList"></div>
+                    </div>
+
+                    <div class="panel">
+                        <h3>📢 Recent Activity</h3>
+                        <div id="activityList"></div>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+    </section>
+
+    <!-- Comments Popup -->
+    <dialog id="commentDialog">
+        <h2>Task Discussion</h2>
+
+        <div id="commentsList"></div>
+
+        <form id="commentForm">
+            <textarea id="commentMessage"
+                placeholder="Write a comment..."
+                required></textarea>
+
+            <button type="submit">Post Comment</button>
+            <button type="button" id="closeComments">
+                Close
+            </button>
+        </form>
+    </dialog>
+
+    <div id="notification"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
